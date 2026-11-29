@@ -27,10 +27,6 @@
 - useEffect com [] roda uma vez, quando a página abre; o clearTimeout dentro do return cancela o temporizador se o componente sair da tela
 - Antes de colar um código, conferir se a aba aberta é o arquivo certo
 
-## Dúvidas
-- Como fechar a caixa "Ask about commands" do terminal do VS Code
-- Qual código vai no FormularioProduto.jsx (resposta: fica vazio até chegarmos ao formulário)
-
 ## Próximos passos
 - Criar o formulário controlado em FormularioProduto.jsx para cadastrar novos produtos
 - Adicionar o produto novo à lista usando o estado
