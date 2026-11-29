@@ -1,34 +1,39 @@
 # Progresso - Catálogo de Produtos
 
 ## Objetivo
-- Aprender React construindo um catálogo de produtos com React e Vite
+- Construir um catálogo de produtos com React e Vite, aprendendo um passo por vez
 - Usar componentes reutilizáveis, props, useState, .map(), formulário controlado e useEffect com setTimeout
 - Publicar o projeto em um repositório público no GitHub
 
 ## O que já foi feito
-- Estrutura de pastas criada: src, components, pages e data
-- React e Vite instalados com npm
-- Arquivos base preenchidos: index.html, main.jsx, App.jsx e vite.config.js
-- Projeto rodando no navegador em http://localhost:5173/ com o título "Catálogo de Produtos"
-- Git iniciado e repositório público criado no GitHub, com push funcionando
-- Primeiro componente em andamento: ProdutoCard
+- Criada a estrutura de pastas e arquivos do projeto
+- Repositório criado no GitHub e primeiro commit enviado
+- React e Vite instalados
+- Arquivos base preenchidos: index.html, main.jsx, vite.config.js e App.jsx
+- Criado o componente ProdutoCard, que recebe nome e preco por props
+- Criada a lista de produtos em src/data/produtos.js
+- Lista exibida no App.jsx com .map() e key
+- Botão de favorito no ProdutoCard usando useState
+- Simulação de carregamento no App.jsx com useEffect e setTimeout de 2 segundos
 
-## O que aprendi
-- O comando npm run dev liga o servidor do Vite e ele fica rodando de propósito; para parar, usa-se Ctrl+C
-- O index.html tem uma div com id="root", e é nela que o React desenha a página
-- O main.jsx pega essa div e coloca o componente App dentro dela
-- O .gitignore impede que a pasta node_modules suba para o GitHub
-- Um commit a cada etapa que funciona permite voltar ao último ponto bom com git restore
-- Props são valores que um componente recebe de fora, como o nome e o preço do ProdutoCard
+## Aprendizados
+- O Vite roda um servidor local em http://localhost:5173/ e ele deve ficar ligado enquanto eu trabalho; para encerrar, Ctrl+C no terminal
+- O arquivo main.jsx liga o React à div com id root do index.html
+- O .gitignore evita enviar a pasta node_modules para o GitHub
+- Cada commit é um ponto salvo que posso restaurar depois
+- Props são os dados que um componente recebe de fora, como nome e preco no ProdutoCard
+- .map() percorre a lista e cria um componente para cada item; a prop key identifica cada item pelo id
+- useState guarda um valor que muda; quando o valor muda, o React atualiza a tela, e cada card tem o seu próprio estado
+- useEffect com [] roda uma vez, quando a página abre; o clearTimeout dentro do return cancela o temporizador se o componente sair da tela
+- Antes de colar um código, conferir se a aba aberta é o arquivo certo
 
 ## Dúvidas
-- Ainda sem dúvidas registradas nesta etapa
+- Como fechar a caixa "Ask about commands" do terminal do VS Code
+- Qual código vai no FormularioProduto.jsx (resposta: fica vazio até chegarmos ao formulário)
 
 ## Próximos passos
-- Criar o ProdutoCard e mostrar dois produtos na tela
-- Mover os produtos para src/data/produtos.js e listar com .map()
-- Usar useState no catálogo
-- Simular carregamento com useEffect e setTimeout
-- Criar o formulário controlado para adicionar produtos
-- Estilizar com CSS
-- Tirar os prints finais e entregar o link do repositório
+- Criar o formulário controlado em FormularioProduto.jsx para cadastrar novos produtos
+- Adicionar o produto novo à lista usando o estado
+- Estilizar a página com CSS em index.css
+- Tirar os prints finais (até 10 imagens)
+- Conferir se o repositório está público e enviar o link
