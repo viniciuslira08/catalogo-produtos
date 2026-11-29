@@ -1,11 +1,17 @@
 import ProdutoCard from "./components/ProdutoCard";
+import { produtos } from "./data/produtos";
 
 function App() {
   return (
     <main>
       <h1>Catálogo de Produtos</h1>
-      <ProdutoCard nome="Fone Bluetooth" preco={199.9} />
-      <ProdutoCard nome="Mouse Gamer" preco={129.5} />
+      {produtos.map((produto) => (
+        <ProdutoCard
+          key={produto.id}
+          nome={produto.nome}
+          preco={produto.preco}
+        />
+      ))}
     </main>
   );
 }
