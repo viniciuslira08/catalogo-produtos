@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ProdutoCard from "./components/ProdutoCard";
+import FormularioProduto from "./components/FormularioProduto";
 import { produtos as produtosMock } from "./data/produtos";
 
 function App() {
@@ -15,19 +16,26 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  function adicionarProduto(novoProduto) {
+    setProdutos((atual) => [...atual, { id: Date.now(), ...novoProduto }]);
+  }
+
   return (
     <main>
       <h1>Catálogo de Produtos</h1>
       {carregando ? (
         <p>Carregando produtos...</p>
       ) : (
-        produtos.map((produto) => (
-          <ProdutoCard
-            key={produto.id}
-            nome={produto.nome}
-            preco={produto.preco}
-          />
-        ))
+        <>
+          <FormularioProduto onAdicionar={adicionarProduto} />
+          {produtos.map((produto) => (
+            <ProdutoCard
+              key={produto.id}
+              nome={produto.nome}
+              preco={produto.preco}
+            />
+          ))}
+        </>
       )}
     </main>
   );
