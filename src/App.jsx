@@ -17,7 +17,15 @@ function App() {
   }, []);
 
   function adicionarProduto(novoProduto) {
-    setProdutos((atual) => [...atual, { id: Date.now(), ...novoProduto }]);
+    const id = Date.now();
+    setProdutos((atual) => [
+      ...atual,
+      {
+        id: id,
+        imagem: "https://picsum.photos/seed/" + id + "/300/200",
+        ...novoProduto,
+      },
+    ]);
   }
 
   return (
@@ -33,6 +41,8 @@ function App() {
               key={produto.id}
               nome={produto.nome}
               preco={produto.preco}
+              imagem={produto.imagem}
+              descricao={produto.descricao}
             />
           ))}
         </>

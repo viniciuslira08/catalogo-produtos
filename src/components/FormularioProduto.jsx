@@ -3,14 +3,20 @@ import { useState } from "react";
 function FormularioProduto({ onAdicionar }) {
   const [nome, setNome] = useState("");
   const [preco, setPreco] = useState("");
+  const [descricao, setDescricao] = useState("");
 
   function enviar(evento) {
     evento.preventDefault();
-    if (nome.trim() === "" || preco === "") return;
+    if (nome.trim() === "" || preco === "" || descricao.trim() === "") return;
 
-    onAdicionar({ nome: nome.trim(), preco: Number(preco) });
+    onAdicionar({
+      nome: nome.trim(),
+      preco: Number(preco),
+      descricao: descricao.trim(),
+    });
     setNome("");
     setPreco("");
+    setDescricao("");
   }
 
   return (
@@ -27,6 +33,12 @@ function FormularioProduto({ onAdicionar }) {
         placeholder="Preço"
         value={preco}
         onChange={(e) => setPreco(e.target.value)}
+      />
+      <input
+        type="text"
+        placeholder="Descrição"
+        value={descricao}
+        onChange={(e) => setDescricao(e.target.value)}
       />
       <button type="submit">Adicionar produto</button>
     </form>
