@@ -17,12 +17,13 @@ function App() {
   }, []);
 
   function adicionarProduto(novoProduto) {
-    const id = Date.now();
     setProdutos((atual) => [
       ...atual,
       {
-        id: id,
-        imagem: "https://picsum.photos/seed/" + id + "/300/200",
+        id: Date.now(),
+        imagem:
+          "https://placehold.co/300x200?text=" +
+          encodeURIComponent(novoProduto.nome),
         ...novoProduto,
       },
     ]);
