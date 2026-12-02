@@ -1,46 +1,51 @@
-# Progresso do projeto catalogo-produtos
+# Progresso do Projeto: Catálogo de Produtos
 
-Projeto de estudo de React com Vite: um catálogo de produtos com componentes reutilizáveis, estado, lista, formulário controlado, carregamento simulado e CSS.
+Projeto de estudo em React com Vite, que exibe um catálogo de produtos com cadastro de novos itens.
 
-Repositório: https://github.com/viniciuslira08/catalogo-produtos.git
+## Etapa 1: Criação do projeto
 
-## Estrutura inicial
-- Criei a pasta do projeto e a estrutura inicial de arquivos, incluindo este `PROGRESSO.md`
-- Commit `547b9ee`: "Estrutura inicial do projeto"
+Criação do projeto com React e Vite, instalação das dependências e teste do servidor de desenvolvimento com `npm run dev`.
 
-## Instalação do React e Vite
-- Instalei o React com o Vite e rodei o servidor local
-- Commit `a488865`: "Instala React e Vite"
+## Etapa 2: Controle de versão
 
-## Componente ProdutoCard com props
-- Criei o componente `ProdutoCard.jsx` para exibir nome e preço
-- Commit `a2a1bac`: "Cria ProdutoCard com props"
+Inicialização do Git, conexão com o repositório público no GitHub e primeiros commits.
 
-## Lista de produtos com map
-- Criei `src/data/produtos.js` com três produtos mockados: Fone Bluetooth, Mouse Gamer e Teclado Mecânico
-- Exibi os produtos usando `.map()`
-- Commit `ed1eb09`: "Lista produtos com map"
+## Etapa 3: Componente ProdutoCard
 
-## Favoritar com useState
-- Adicionei o botão de favoritar no `ProdutoCard`
-- Commit `57c3445`: "Adiciona favorito com useState"
+Criação do componente `ProdutoCard`, que recebe nome, preço, imagem e descrição por props e exibe os dados do produto em um card.
 
-## Carregamento simulado com useEffect
-- Usei `useEffect` com `setTimeout` de 2000 ms para mostrar "Carregando produtos..." antes da lista
-- Atualizei este `PROGRESSO.md`
-- Commits `bb77bd8` e `c4ceb5d`: "Atualiza PROGRESSO.md e simula carregamento com useEffect"
+## Etapa 4: Lista de produtos
 
-## Formulário controlado e CSS
-- Retomei o projeto e confirmei que o carregamento simulado funciona
-- Criei o `FormularioProduto.jsx` com formulário controlado (campos nome e preço)
-- Conectei o formulário ao `App.jsx` com a função `adicionarProduto`
-- Testei cadastrando o produto "Monitor" a R$ 780,00
-- Commit `e83a6bb`: "Adiciona formulário controlado de produtos"
-- Estilizei a página com CSS em `src/index.css`
-- Commit `c41581e`: "Adiciona estilos com CSS"
-- Atualizei este `PROGRESSO.md` com a evolução do projeto
+Criação de uma lista de produtos em `src/data/produtos.js`, guardada no state e renderizada com `.map()`, usando `key` em cada card.
 
-### Comandos do Git usados nesta etapa
-- `git add . && git commit -m "Adiciona formulário controlado de produtos" && git push`
-- `git add . && git commit -m "Adiciona estilos com CSS" && git push`
-- `git status`
+## Etapa 5: Favoritar produtos
+
+Inclusão de um botão Favoritar em cada card, controlado com `useState`.
+
+## Etapa 6: Carregamento simulado
+
+Uso de `useEffect` com `setTimeout` para simular o carregamento dos produtos. Durante 2 segundos aparece a mensagem "Carregando produtos...", e depois a lista é exibida.
+
+## Etapa 7: Formulário controlado
+
+Criação do componente `FormularioProduto`, com campos nome, preço e descrição, todos obrigatórios e controlados por state. Ao enviar, o produto é adicionado à lista e os campos são limpos. Produtos cadastrados pelo formulário recebem uma imagem placeholder com o nome do produto.
+
+## Etapa 8: Estilização
+
+Uso de CSS para alinhar os cards, organizar o formulário e melhorar a aparência geral da página.
+
+## Etapa 9: Imagens locais
+
+Adição das imagens dos produtos (fone, mouse e teclado) na pasta `src/assets`, importadas em `src/data/produtos.js` e exibidas nos cards.
+
+## Etapa 10: Organização em pages
+
+Criação da pasta `src/pages` com o arquivo `Home.jsx`, que passou a concentrar a lógica do catálogo (state, `useEffect`, cadastro e renderização da lista). O `App.jsx` ficou apenas renderizando o componente `Home`.
+
+## Estrutura final
+
+- `src/components`: `ProdutoCard` e `FormularioProduto`
+- `src/pages`: `Home`
+- `src/assets`: imagens dos produtos
+- `src/data`: lista inicial de produtos
+- `src/App.jsx`: ponto de entrada que renderiza a página
